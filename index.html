@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Togel Harian Otomatis</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(to bottom right, #000000, #434343);
+            color: #fff;
+            padding: 50px 0;
+            margin: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 34px;
+            color: #FFD700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.2);
+        }
+
+        #currentDateDisplay {
+            font-size: 20px;
+            color: #f4f4f4;
+            margin-bottom: 30px;
+            font-weight: bold;
+            display: block;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #808080;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+            margin: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        button:hover { background-color: #2980b9; transform: scale(1.05); }
+
+        #copyButton { background-color: #808080; }
+        #copyButton:hover { background-color: #1abc9c; }
+
+        .section {
+            margin-bottom: 30px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .section h2 { color: #3498db; font-size: 22px; text-transform: uppercase; }
+        .section div { margin-bottom: 8px; font-size: 17px; }
+
+        .top-2d { font-weight: bold; color: #FF5722; }
+        .top-2d ul { list-style-type: none; padding: 0; }
+        .top-2d li { color: #FFEB3B; font-size: 16px; }
+
+        .divider { border-top: 2px solid rgba(255,255,255,0.3); margin: 30px 0; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .container { animation: fadeIn 1.5s ease-in-out; }
+    </style>
+</head>
+<body onload="updateDate()">
+
+<div class="container">
+    <h1>🎱 PREDIKSI TOGEL HARIAN 🎱</h1>
+    <span id="currentDateDisplay">🎱 TANGGAL : - 🎱</span>
+
+    <button onclick="generatePredictions()">⭕️ GENERATE PREDIKSI ⭕️</button>
+    <button id="copyButton" onclick="copyPredictions()">👉 SALIN PREDIKSI 👈</button>
+    
+    <div id="prediksiArea"></div>
+</div>
+
+<script>
+    let predictions = [];
+    let formattedDate = '';
+
+    function updateDate() {
+        const d = new Date();
+        const months = ["JAN", "FEB", "MARET", "APRIL", "MEI", "JUNI", "JULI", "AGUST", "SEPT", "OKT", "NOV", "DES"];
+        const day = d.getDate();
+        const month = months[d.getMonth()];
+        const year = d.getFullYear();
+        
+        formattedDate = `${day} ${month} ${year}`;
+        document.getElementById("currentDateDisplay").innerText = `🎱 TANGGAL : ${formattedDate} 🎱`;
+    }
+
+    function getRandomNumber(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function getShio(lastTwoDigits) {
+        const shioMap = {
+            '01': 'ULAR', '13': 'ULAR', '25': 'ULAR', '37': 'ULAR', '49': 'ULAR', '61': 'ULAR', '73': 'ULAR', '85': 'ULAR', '97': 'ULAR',
+            '02': 'NAGA', '14': 'NAGA', '26': 'NAGA', '38': 'NAGA', '50': 'NAGA', '62': 'NAGA', '74': 'NAGA', '86': 'NAGA', '98': 'NAGA',
+            '03': 'KELINCI', '15': 'KELINCI', '27': 'KELINCI', '39': 'KELINCI', '51': 'KELINCI', '63': 'KELINCI', '75': 'KELINCI', '87': 'KELINCI', '99': 'KELINCI',
+            '04': 'HARIMAU', '16': 'HARIMAU', '28': 'HARIMAU', '40': 'HARIMAU', '52': 'HARIMAU', '64': 'HARIMAU', '76': 'HARIMAU', '88': 'HARIMAU', '00': 'HARIMAU',
+            '05': 'KERBAU', '17': 'KERBAU', '29': 'KERBAU', '41': 'KERBAU', '53': 'KERBAU', '65': 'KERBAU', '77': 'KERBAU', '89': 'KERBAU',
+            '06': 'TIKUS', '18': 'TIKUS', '30': 'TIKUS', '42': 'TIKUS', '54': 'TIKUS', '66': 'TIKUS', '78': 'TIKUS', '90': 'TIKUS',
+            '07': 'BABI', '19': 'BABI', '31': 'BABI', '43': 'BABI', '55': 'BABI', '67': 'BABI', '79': 'BABI', '91': 'BABI',
+            '08': 'ANJING', '20': 'ANJING', '32': 'ANJING', '44': 'ANJING', '56': 'ANJING', '68': 'ANJING', '80': 'ANJING', '92': 'ANJING',
+            '09': 'AYAM', '21': 'AYAM', '33': 'AYAM', '45': 'AYAM', '57': 'AYAM', '69': 'AYAM', '81': 'AYAM', '93': 'AYAM',
+            '10': 'MONYET', '22': 'MONYET', '34': 'MONYET', '46': 'MONYET', '58': 'MONYET', '70': 'MONYET', '82': 'MONYET', '94': 'MONYET',
+            '11': 'KAMBING', '23': 'KAMBING', '35': 'KAMBING', '47': 'KAMBING', '59': 'KAMBING', '71': 'KAMBING', '83': 'KAMBING', '95': 'KAMBING',
+            '12': 'KUDA', '24': 'KUDA', '36': 'KUDA', '48': 'KUDA', '60': 'KUDA', '72': 'KUDA', '84': 'KUDA', '96': 'KUDA'
+        };
+        return shioMap[lastTwoDigits] || 'Tidak Dikenal';
+    }
+
+    function generatePredictions() {
+        updateDate(); 
+        const pasaranList = ["ETAWAH", "SYDNEY", "TAIPING", "SINGAPORE", "HONGKONG", "WUHAN", "HK SIANG", "MALAYSIA"];
+        predictions = [];
+        let predictionsHTML = '';
+        
+        pasaranList.forEach(pasaran => {
+            let angkaMain = getRandomNumber(1000, 9999).toString();
+            let bbfs = [angkaMain[0], angkaMain[1], angkaMain[2], angkaMain[3], getRandomNumber(1, 9)];
+            let shio = getShio(angkaMain.slice(-2));
+
+            let top2D = [];
+            for (let i = 0; i < 5; i++) {
+                top2D.push(`${getRandomNumber(10, 99)} ${getRandomNumber(10, 99)} ${getRandomNumber(10, 99)} ${getRandomNumber(10, 99)} ${getRandomNumber(10, 99)}`);
+            }
+
+            let angkaPanas = [getRandomNumber(10, 99), getRandomNumber(10, 99), getRandomNumber(10, 99)];
+
+            predictions.push({ pasaran, angkaMain, bbfs, shio, top2D, angkaPanas });
+
+            predictionsHTML += `
+                <div class="section">
+                    <h2>PREDIKSI ${pasaran}</h2>
+                    <div>ANGKA MAIN : ${angkaMain.split('').join(' ')}</div>
+                    <div>BBFS : ${bbfs.join(' ')}</div>
+                    <div>SHIO : ${shio}</div>
+                    <div>COLOK ANGKA : ${bbfs[0]} ${bbfs[4]}</div>
+                    <div class="top-2d">TOP 2D : <ul>${top2D.map(item => `<li>${item}</li>`).join('')}</ul></div>
+                    <div>ANGKA PANASNYA : ${angkaPanas.join(' ')}</div>
+                </div>
+                <div class="divider"></div>
+            `;
+        });
+        document.getElementById("prediksiArea").innerHTML = predictionsHTML;
+    }
+
+    function copyPredictions() {
+        if (predictions.length === 0) {
+            alert("Generate prediksi dulu bosku! 🫦");
+            return;
+        }
+
+        // Header awal
+        let content = `🎱 PREDIKSI TOGEL HARIAN 🎱\n🎱 TANGGAL : ${formattedDate} 🎱\n\n===================================\n`;
+
+        predictions.forEach(p => {
+            // Memberi jarak baris kosong (\n\n) setelah garis pembatas
+            content += `\nPREDIKSI ${p.pasaran}\n`; 
+            content += `ANGKA MAIN : ${p.angkaMain.split('').join(' ')}\n`;
+            content += `BBFS : ${p.bbfs.join(' ')}\n`;
+            content += `SHIO : ${p.shio}\n`;
+            content += `COLOK ANGKA : ${p.bbfs[0]} ${p.bbfs[4]}\n\n`;
+            content += `TOP 2D :\n${p.top2D.join('\n')}\n\n`;
+            content += `ANGKA PANASNYA : ${p.angkaPanas.join(' ')}\n\n`;
+            content += `===================================\n`;
+        });
+
+        navigator.clipboard.writeText(content).then(() => {
+            alert("Prediksi sudah disalin dengan spasi rapi! 💦");
+        });
+    }
+</script>
+
+</body>
+</html>
